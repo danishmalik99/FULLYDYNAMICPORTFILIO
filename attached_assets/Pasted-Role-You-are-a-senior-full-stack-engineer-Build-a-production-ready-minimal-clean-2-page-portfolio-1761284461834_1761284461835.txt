@@ -1,0 +1,274 @@
+Role: You are a senior full-stack engineer. Build a production-ready, minimal-clean 2-page portfolio website exactly as specified. Only use:
+
+Frontend: HTML, CSS, Bootstrap, Tailwind, Vanilla JavaScript (no React/Next/Vue/jQuery).
+
+Backend: Python Django.
+
+DB: SQLite3.
+
+No other technologies or frameworks.
+
+1) Project & App
+
+Create Django project: portfolio_site and app: core.
+
+Enable Django admin, static, media, and email.
+
+Use Django Templates (no Jinja/React).
+
+Use Tailwind + Bootstrap via CDN only (no build steps).
+
+Static structure:
+
+portfolio_site/
+  manage.py
+  portfolio_site/settings.py, urls.py
+  core/
+    templates/core/
+      base.html
+      home.html
+      projects.html
+    static/core/css/custom.css
+    static/core/js/main.js
+    static/core/img/   (placeholder icons)
+  media/  (for uploaded profile & project images)
+
+2) Pages (2 total)
+
+Home Page (/)
+Sections in this exact order:
+
+Navbar (brand left, links right: Home, Projects, Contact) – sticky, transparent to solid on scroll.
+
+Hero Section:
+
+Pull Profile data from DB: name, title, short bio, profile image (ImageField).
+
+Prominent CTA buttons: “View Projects”, “Download CV (static pdf link placeholder)”.
+
+Subtle entrance animation, parallax background optional with CSS only.
+
+About Me: markdown-style rich text from DB field.
+
+Skills & Education:
+
+Skills as tag pills + progress/level bars.
+
+Education as timeline (card items).
+
+Experience:
+
+Cards layout fed from DB, each card: role, company, period, summary bullets.
+
+Hover lift + subtle shadow transition.
+
+My Goals & Achievements:
+
+Two columns: left = goals (bullets), right = achievements (metric cards: e.g., “X+ projects”, “Y years”, etc.).
+
+Contact Us:
+
+Form fields: name, email, subject, message.
+
+On submit: save to DB and send email.
+
+Show success/failure toast (vanilla JS) without page reload (use fetch POST to Django view returning JSON).
+
+Footer:
+
+Social icons (GitHub, LinkedIn, Email).
+
+Copyright from settings.
+
+Projects Page (/projects/)
+
+Grid of VIP style cards (image, title, short description, tech tags).
+
+Each card has buttons: GitHub URL and Live URL (open in new tab).
+
+Cards fully DB-driven.
+
+Infinite scroll OR “Load more” button (your choice; implement one cleanly with vanilla JS + paginated view).
+
+Project detail modal (optional) using Bootstrap modal and populated from data attributes.
+
+3) Color, Fonts, Icons, Animations
+
+Color scheme (alternating sections): White → Black → White → Black …
+
+White sections: bg-white, text-gray-900
+
+Black sections: bg-gray-900/950, text-gray-100
+
+Typography: Use system fonts or Google Fonts (e.g., Inter for body, Playfair/Manrope for headings) via <link> only.
+
+Headings: distinct weight/size (H1/H2 with tracking-wide).
+
+Icons: Use Font Awesome (CDN) or inline SVGs.
+
+Hover/Transitions: Subtle scale/translate/shadow on cards & buttons (Tailwind utilities).
+
+Animations: CSS only (fade-in, slide-up) on section in-view via IntersectionObserver (vanilla JS).
+
+4) Models (Django)
+
+Create these models in core/models.py:
+
+class Profile(models.Model):
+    name = models.CharField(max_length=120)
+    title = models.CharField(max_length=160)
+    short_bio = models.TextField()
+    about_md = models.TextField()  # Markdown-like plain text
+    profile_image = models.ImageField(upload_to='profile/', blank=True, null=True)
+    github_url = models.URLField(blank=True, null=True)
+    linkedin_url = models.URLField(blank=True, null=True)
+    email = models.EmailField(blank=True, null=True)
+    cv_file = models.FileField(upload_to='cv/', blank=True, null=True)
+
+class Skill(models.Model):
+    name = models.CharField(max_length=80)
+    level = models.PositiveIntegerField(default=80)  # 0-100
+    category = models.CharField(max_length=80, blank=True)
+
+class Education(models.Model):
+    school = models.CharField(max_length=160)
+    degree = models.CharField(max_length=160)
+    start_year = models.PositiveIntegerField()
+    end_year = models.PositiveIntegerField(blank=True, null=True)
+    details = models.TextField(blank=True)
+
+class Experience(models.Model):
+    role = models.CharField(max_length=160)
+    company = models.CharField(max_length=160)
+    start_date = models.DateField()
+    end_date = models.DateField(blank=True, null=True)
+    summary = models.TextField()  # bullet lines separated by \n
+    logo = models.ImageField(upload_to='experience/', blank=True, null=True)
+
+class Achievement(models.Model):
+    title = models.CharField(max_length=140)
+    metric = models.CharField(max_length=80)   # e.g., "15+ Projects"
+    description = models.TextField(blank=True)
+
+class Goal(models.Model):
+    text = models.CharField(max_length=200)
+
+class Project(models.Model):
+    title = models.CharField(max_length=160)
+    slug = models.SlugField(unique=True)
+    description = models.TextField()
+    tech_tags = models.CharField(max_length=200, blank=True)  # comma-separated
+    image = models.ImageField(upload_to='projects/', blank=True, null=True)
+    github_url = models.URLField(blank=True, null=True)
+    live_url = models.URLField(blank=True, null=True)
+    is_featured = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    subject = models.CharField(max_length=160)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled = models.BooleanField(default=False)
+
+
+Register all in admin.py.
+
+Add list filters/search where sensible.
+
+5) Views / URLs
+
+home_view → / : query first Profile, Skills (by category), Education (desc), Experience (desc), Goals, Achievements.
+
+projects_view → /projects/ : paginated (12/page).
+
+projects_api → /api/projects/?page=N : returns JSON for “Load more”.
+
+contact_api (POST) → /api/contact/ : saves ContactMessage and sends email; returns {ok:true} or {ok:false, error:"..."}.
+
+Add media/static serving in urls.py (dev only).
+
+CSRF setup for fetch POST.
+
+6) Templates
+
+base.html:
+
+Include Bootstrap + Tailwind CDN links (ensure Tailwind loads last to override).
+
+Navbar (brand + links), footer, toasts container, and blocks: {% block content %}{% endblock %}.
+
+home.html: implement all sections in required order with alternating backgrounds (even:bg-white odd:bg-gray-950 via utility classes).
+
+projects.html: responsive grid (Tailwind grid-cols-1 sm:2 md:3 lg:4), card hover effects, load-more button + spinner.
+
+Components as template partials (e.g., _exp_card.html, _project_card.html) if needed.
+
+7) Styling & JS
+
+custom.css: small utilities (section spacing, timeline line, VIP card borders).
+
+main.js:
+
+Navbar scroll behavior, IntersectionObserver animations, contact form AJAX (fetch), load-more for projects with graceful error handling.
+
+Toast function: create/dismiss toast with success/error variants.
+
+8) Email & Settings
+
+In settings.py, configure email (placeholder):
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # dev
+# For real SMTP, expose variables: EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = "no-reply@portfolio.local"
+CONTACT_RECIPIENT_EMAIL = "owner@example.com"
+
+
+On contact submit: save ContactMessage, send email with all fields.
+
+9) Admin & Seed
+
+Create superuser.
+
+Use admin to add initial: Profile, Skills, Education, Experience, Goals, Achievements, Projects.
+
+Include a management command seed_demo (optional) to create sample records and placeholder images.
+
+10) Acceptance Criteria (Must Pass)
+
+Tech stack exactly as specified (HTML/CSS/Bootstrap/Tailwind/Vanilla JS + Django + SQLite3).
+
+Hero profile image + data load from DB (Profile).
+
+Experience cards come from DB.
+
+Projects page fully DB-driven with image, title, description, GitHub & Live URL; VIP-style cards; load-more works.
+
+Contact form saves to DB and sends email; returns JSON; shows toast.
+
+Alternating section colors (white/black) throughout Home.
+
+Modern fonts, premium iconography, smooth hover & transitions.
+
+Fully responsive (mobile → desktop).
+
+No extra libraries, no bundlers, no React/jQuery.
+
+Clean code, comments where non-obvious, PEP8 for Python.
+
+11) Replaceable Content Placeholders
+
+Use these placeholders I will replace later:
+
+Site Owner: {{YOUR_NAME}}, Title: {{YOUR_TITLE}}
+
+Short Bio: {{YOUR_SHORT_BIO}}
+
+About Me: {{ABOUT_MD}}
+
+Socials: {{GITHUB_URL}}, {{LINKEDIN_URL}}, {{EMAIL}}
+
+Achievements metrics: {{METRIC_1}}, {{METRIC_2}} …
+
+Contact recipient: from settings.CONTACT_RECIPIENT_EMAIL.
