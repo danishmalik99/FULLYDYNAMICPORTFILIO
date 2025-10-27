@@ -12,10 +12,54 @@
 #navbar {
     backdrop-filter: blur(10px);
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #111827; /* match site dark */
+    z-index: 1030;
 }
 
+#navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+#navbar .nav-link:hover,
+#navbar .nav-link:focus {
+    color: #e5e7eb !important;
+}
+
+#navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+#navbar .navbar-toggler .navbar-toggler-icon {
+    filter: invert(1) grayscale(100%);
+    /* Fallback icon if theme image not applied */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+@media (min-width: 992px) {
+    /* Ensure navbar expands on desktop */
+    #navbar.navbar.navbar-expand-lg .navbar-collapse {
+        display: flex !important;
+        visibility: visible !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    #navbar .navbar-nav {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    #navbar .navbar-nav .nav-link {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    /* Hide hamburger on desktop */
+    #navbar .navbar-toggler {
+        display: none !important;
+    }
+}
 #navbar.scrolled {
-    background-color: rgba(17, 24, 39, 0.95) !important;
+    background-color: #030712 !important; /* slightly darker on scroll */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -120,6 +164,11 @@
     border-radius: 50rem !important;
 }
 
+/* Prevent content from hiding behind fixed navbar */
+body {
+    padding-top: 72px;
+}
+
 @media (max-width: 768px) {
     .display-2 {
         font-size: 2.5rem;
@@ -132,4 +181,46 @@
     .display-4 {
         font-size: 1.75rem;
     }
+}
+
+/* Ensure in-page anchors don't get hidden under fixed navbar */
+section {
+    scroll-margin-top: 90px;
+}
+
+/* Alternate section background colors site-wide */
+body section:nth-of-type(odd) {
+    background-color: #7A0000 !important; /* darker red */
+}
+
+body section:nth-of-type(even) {
+    background-color: #ffffff !important; /* white */
+}
+
+/* Smooth background transition when navigating/scrolling */
+body section {
+    transition: background-color 0.3s ease;
+}
+
+/* Typography contrast for dark-red sections */
+body section:nth-of-type(odd) {
+    color: #ffffff;
+}
+body section:nth-of-type(odd) h1,
+body section:nth-of-type(odd) h2,
+body section:nth-of-type(odd) h3,
+body section:nth-of-type(odd) h4,
+body section:nth-of-type(odd) h5,
+body section:nth-of-type(odd) h6,
+body section:nth-of-type(odd) p,
+body section:nth-of-type(odd) li,
+body section:nth-of-type(odd) span,
+body section:nth-of-type(odd) a {
+    color: #ffffff !important;
+}
+
+/* Keep cards readable inside dark-red sections */
+body section:nth-of-type(odd) .card {
+    background-color: #ffffff;
+    color: #111827;
 }

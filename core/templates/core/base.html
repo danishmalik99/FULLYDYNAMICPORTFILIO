@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
     
     {% load static %}
     <link rel="stylesheet" href="{% static 'core/css/custom.css' %}">
@@ -25,25 +24,31 @@
         }
     </style>
 </head>
-<body class="bg-white">
-    <nav id="navbar" class="navbar navbar-expand-lg fixed-top transition-all duration-300" style="background: transparent;">
+    <body class="bg-white">
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top transition-all duration-300">
         <div class="container">
             <a class="navbar-brand fw-bold text-white" href="{% url 'home' %}" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">
                 {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'home' %}">Home</a>
+                        <a class="nav-link text-white" href="{% url 'home' %}#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'home' %}#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'home' %}#skills-education">Skills</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{% url 'projects' %}">Projects</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#contact">Contact</a>
+                        <a class="nav-link text-white" href="{% url 'home' %}#contact">Contact</a>
                     </li>
                 </ul>
             </div>

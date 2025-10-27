@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavbar();
     initScrollAnimations();
     initContactForm();
+    initNavbarLinks();
 });
 
 function initNavbar() {
@@ -17,6 +18,13 @@ function initNavbar() {
 }
 
 function initScrollAnimations() {
+    // Ensure all sections get the fade-in behavior
+    document.querySelectorAll('section').forEach(sec => {
+        if (!sec.classList.contains('fade-in-section')) {
+            sec.classList.add('fade-in-section');
+        }
+    });
+
     const fadeInSections = document.querySelectorAll('.fade-in-section');
     
     const observerOptions = {
@@ -77,6 +85,19 @@ function initContactForm() {
             }
         });
     }
+}
+
+function initNavbarLinks() {
+    const navbarNav = document.getElementById('navbarNav');
+    if (!navbarNav) return;
+
+    const collapse = bootstrap.Collapse.getOrCreateInstance(navbarNav, { toggle: false });
+    navbarNav.addEventListener('click', function(e) {
+        const target = e.target;
+        if (target && target.classList.contains('nav-link') && navbarNav.classList.contains('show')) {
+            collapse.hide();
+        }
+    });
 }
 
 function showToast(message, type = 'success') {
