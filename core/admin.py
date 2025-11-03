@@ -7,8 +7,16 @@ from .models import (
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ['name', 'title', 'email']
+    list_display = ['name', 'title', 'email', 'github_url', 'linkedin_url', 'facebook_url']
     search_fields = ['name', 'title', 'email']
+    fieldsets = (
+        ('Basic Information', {
+            'fields': ('name', 'title', 'short_bio', 'about_md', 'profile_image', 'cv_file')
+        }),
+        ('Social Media Links', {
+            'fields': ('email', 'github_url', 'linkedin_url', 'facebook_url', 'whatsapp_number')
+        }),
+    )
 
 
 @admin.register(Skill)

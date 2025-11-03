@@ -49,6 +49,7 @@ def projects_view(request):
     context = {
         'page_obj': page_obj,
         'projects': page_obj.object_list,
+        'profile': Profile.objects.first(),
     }
     return render(request, 'core/projects.html', context)
 

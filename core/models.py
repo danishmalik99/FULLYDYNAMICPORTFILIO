@@ -9,6 +9,8 @@ class Profile(models.Model):
     profile_image = models.ImageField(upload_to='profile/', blank=True, null=True)
     github_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
+    facebook_url = models.URLField(blank=True, null=True)
+    whatsapp_number = models.CharField(max_length=20, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
     cv_file = models.FileField(upload_to='cv/', blank=True, null=True)
 

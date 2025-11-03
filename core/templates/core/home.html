@@ -5,24 +5,33 @@
 
 {% block content %}
 
-<section id="hero" class="min-vh-100 d-flex align-items-center bg-gradient-to-br from-gray-900 to-gray-950 text-white position-relative overflow-hidden fade-in-section">
-    <div class="position-absolute w-100 h-100 opacity-10" style="background: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v6h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+<section id="hero" class="min-vh-100 d-flex align-items-center text-white position-relative overflow-hidden fade-in-section hero-simple-bg">
     <div class="container position-relative">
         <div class="row align-items-center">
             <div class="col-lg-7">
-                <h1 class="display-2 fw-bold mb-4 tracking-tight">{{ profile.name|default:"YOUR_NAME" }}</h1>
-                <h2 class="display-6 mb-4 text-gray-300" style="font-family: 'Inter', sans-serif; font-weight: 400;">{{ profile.title|default:"YOUR_TITLE" }}</h2>
-                <p class="lead mb-5 text-gray-300" style="font-size: 1.2rem;">{{ profile.short_bio|default:"YOUR_SHORT_BIO" }}</p>
+                <h1 class="display-2 fw-bold mb-4 tracking-tight text-white heading-accent hero-title-animate">
+                    {% if profile and profile.name %}
+                        {% if profile.name|lower == 'muhammad danish' %}
+                            <span style="color:#ffffff;">Muhammad</span> <span style="color:#fca61e;">Danish</span> <span>.</span>
+                        {% else %}
+                            <span style="color:#fca61e;">{{ profile.name }}</span> 
+                        {% endif %}
+                    {% else %}
+                        {{ profile.name|default:"YOUR_NAME" }}
+                    {% endif %}
+                </h1>
+                <h2 class="display-6 mb-4 text-white heading-accent" style="font-family: 'Inter', sans-serif; font-weight: 400; opacity: 0.9;">{{ profile.title|default:"YOUR_TITLE" }} <span>_</span></h2>
+                <p class="lead mb-5 text-white" style="font-size: 1.2rem; opacity: 0.9;">{{ profile.short_bio|default:"YOUR_SHORT_BIO" }}</p>
                 <div class="d-flex gap-3 flex-wrap">
-                    <a href="{% url 'projects' %}" class="btn btn-light btn-lg px-5 py-3 rounded-pill hover:shadow-lg transition-all hover:scale-105">
+                    <a href="{% url 'projects' %}" class="btn btn-lg px-5 py-3 rounded-pill modern-btn-border hero-projects-btn" style="background: #fca61e; color: #000; border: 1px solid #fca61e;">
                         <i class="fas fa-briefcase me-2"></i>View Projects
                     </a>
                     {% if profile.cv_file %}
-                    <a href="{{ profile.cv_file.url }}" target="_blank" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill hover:shadow-lg transition-all hover:scale-105">
+                    <a href="{{ profile.cv_file.url }}" target="_blank" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill modern-btn-border" style="border: 1px solid #ffffff; color: #ffffff;">
                         <i class="fas fa-download me-2"></i>Download CV
                     </a>
                     {% else %}
-                    <a href="#" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill hover:shadow-lg transition-all hover:scale-105">
+                    <a href="#" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill modern-btn-border" style="border: 1px solid #ffffff; color: #ffffff;">
                         <i class="fas fa-download me-2"></i>Download CV
                     </a>
                     {% endif %}
@@ -30,10 +39,10 @@
             </div>
             <div class="col-lg-5 text-center mt-5 mt-lg-0">
                 {% if profile.profile_image %}
-                <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="img-fluid rounded-circle shadow-2xl" style="max-width: 400px; border: 8px solid rgba(255,255,255,0.1);">
+                <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="img-fluid profile-square " >
                 {% else %}
-                <div class="rounded-circle bg-gray-800 d-flex align-items-center justify-content-center mx-auto shadow-2xl" style="width: 300px; height: 300px; border: 8px solid rgba(255,255,255,0.1);">
-                    <i class="fas fa-user fa-10x text-gray-600"></i>
+                <div class="d-flex align-items-center justify-content-center mx-auto profile-square" style="width: 300px; height: 300px;">
+                    <i class="fas fa-user fa-10x" style="color: #fca61e;"></i>
                 </div>
                 {% endif %}
             </div>
@@ -41,38 +50,132 @@
     </div>
 </section>
 
-<section id="about" class="py-5 bg-white fade-in-section">
+<section
+  class="dnl-hero"
+  style="
+    --section-bg: #0A2540;
+    --section-text: #FFFFFF;
+  "
+>
+  <div class="dnl-wrap">
+    <h2 class="dnl-title">I am the CEO &amp; Founder of "DNL Dynamic Solution"</h2>
+    <p class="dnl-desc">
+      I provide complete digital services worldwide—from web and app development to design, marketing, and more—so your brand grows faster and smarter.
+      With a focus on quality, speed, and support, I deliver results that elevate your digital presence. Let’s build something remarkable together.
+    </p>
+    <a class="dnl-cta" href="https://dnldynamicsolutions.com" target="_blank" rel="noopener">
+      Visit dnldynamicsolutions.com
+    </a>
+  </div>
+
+  <style>
+    .dnl-hero {
+      background: var(--section-bg);
+      color: var(--section-text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+                   Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+                   "Noto Color Emoji", sans-serif;
+      border-radius: 16px;
+      padding: clamp(20px, 4vw, 40px);
+      display: block;
+      margin: 40px auto;
+    }
+    .dnl-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .dnl-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 34px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .dnl-desc {
+      margin: 0 0 20px;
+      font-size: clamp(14px, 1.6vw, 18px);
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+    .dnl-cta {
+      display: inline-block;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--section-bg);
+      background: var(--section-text);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .dnl-cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+    @media (min-width: 1024px) {
+      .dnl-hero {
+        border-radius: 20px;
+      }
+    }
+  </style>
+</section>
+
+<section id="about" class="py-5 text-white fade-in-section">
     <div class="container my-5">
-        <h2 class="display-4 fw-bold text-gray-900 mb-5 text-center">About Me</h2>
+        <h2 class="display-4 fw-bold mb-5 text-center text-white heading-accent">About <span>Me</span></h2>
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                <div class="text-gray-700 lh-lg" style="font-size: 1.1rem; white-space: pre-line;">{{ profile.about_md|default:"ABOUT_MD" }}</div>
+                <div class="lh-lg" style="font-size: 1.1rem; white-space: pre-line; color: rgba(255,255,255,0.95);">{{ profile.about_md|default:"ABOUT_MD" }}</div>
             </div>
         </div>
     </div>
 </section>
 
-<section id="skills-education" class="py-5 bg-gray-950 text-gray-100 fade-in-section">
+<section id="dnl-ds" class="py-5 fade-in-section">
+    <div class="container my-5">
+        <section class="dnl-ds-section">
+          <div class="dnl-ds-wrap">
+            <h2 class="dnl-ds-title">
+              I am the <span>CEO & Founder</span> of “<span>DNL Dynamic Solution</span>”
+            </h2>
+            <p class="dnl-ds-text">
+              We provide complete, end‑to‑end digital services worldwide — from modern websites and apps to branding, growth, and support. Our process is fast, transparent, and results‑driven so you can scale with confidence.
+            </p>
+            <p class="dnl-ds-text">
+              Let’s build something exceptional together:
+              <a class="dnl-ds-link" href="https://dnldynamicsolutions.com" target="_blank" rel="noopener">dnldynamicsolutions.com</a>
+            </p>
+            <div class="dnl-ds-cta">
+              <a class="dnl-ds-btn" href="https://dnldynamicsolutions.com" target="_blank" rel="noopener">
+                Explore Services
+              </a>
+            </div>
+          </div>
+        </section>
+    </div>
+</section>
+
+<section id="skills-education" class="py-5 text-white fade-in-section">
     <div class="container my-5">
         <div class="row">
             <div class="col-lg-6 mb-5 mb-lg-0">
-                <h2 class="display-5 fw-bold mb-5">Skills</h2>
+                <h2 class="display-5 fw-bold mb-5 text-white heading-accent">Skills <span>&</span> <span>Tools</span></h2>
                 {% for category, skills in skills_by_category.items %}
                 <div class="mb-4">
-                    <h3 class="h4 text-gray-300 mb-3">{{ category }}</h3>
+                    <h3 class="h4 mb-3" style="color: rgba(255,255,255,0.9);">{{ category }}</h3>
                     <div class="d-flex flex-wrap gap-2 mb-3">
                         {% for skill in skills %}
-                        <span class="badge bg-gray-800 text-gray-100 px-3 py-2" style="font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.1);">{{ skill.name }}</span>
+                        <span class="badge px-3 py-2" style="font-size: 0.9rem; background-color: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);">{{ skill.name }}</span>
                         {% endfor %}
                     </div>
                     {% for skill in skills %}
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span class="text-sm text-gray-300">{{ skill.name }}</span>
-                            <span class="text-sm text-gray-400">{{ skill.level }}%</span>
+                            <span class="text-sm" style="color: rgba(255,255,255,0.9);">{{ skill.name }}</span>
+                            <span class="text-sm" style="color: rgba(255,255,255,0.7);">{{ skill.level }}%</span>
                         </div>
-                        <div class="progress" style="height: 8px; background-color: rgba(255,255,255,0.1);">
-                            <div class="progress-bar bg-gray-100" role="progressbar" style="width: {{ skill.level }}%"></div>
+                        <div class="progress" style="height: 8px; background-color: rgba(255,255,255,0.2);">
+                            <div class="progress-bar" role="progressbar" style="width: {{ skill.level }}%; background-color: #fca61e;"></div>
                         </div>
                     </div>
                     {% endfor %}
@@ -81,19 +184,19 @@
             </div>
             
             <div class="col-lg-6">
-                <h2 class="display-5 fw-bold mb-5">Education</h2>
+                <h2 class="display-5 fw-bold mb-5 text-white heading-accent">Education <span>Timeline</span></h2>
                 <div class="timeline">
                     {% for edu in education %}
-                    <div class="timeline-item mb-4 pb-4" style="border-left: 2px solid rgba(255,255,255,0.2); padding-left: 2rem; position: relative;">
+                    <div class="timeline-item mb-4 pb-4" style="border-left: 2px solid rgba(255,255,255,0.3); padding-left: 2rem; position: relative;">
                         <div class="timeline-marker" style="position: absolute; left: -8px; top: 0; width: 14px; height: 14px; background: white; border-radius: 50%;"></div>
                         <div class="timeline-content">
                             <h4 class="h5 text-white mb-1">{{ edu.degree }}</h4>
-                            <p class="text-gray-400 mb-2">{{ edu.school }}</p>
-                            <p class="text-sm text-gray-500">
+                            <p class="mb-2" style="color: rgba(255,255,255,0.8);">{{ edu.school }}</p>
+                            <p class="text-sm" style="color: rgba(255,255,255,0.6);">
                                 {{ edu.start_year }} - {% if edu.end_year %}{{ edu.end_year }}{% else %}Present{% endif %}
                             </p>
                             {% if edu.details %}
-                            <p class="text-gray-300 mt-2">{{ edu.details }}</p>
+                            <p class="mt-2" style="color: rgba(255,255,255,0.9);">{{ edu.details }}</p>
                             {% endif %}
                         </div>
                     </div>
@@ -106,21 +209,21 @@
 
 <section id="experience" class="py-5 bg-white fade-in-section">
     <div class="container my-5">
-        <h2 class="display-4 fw-bold text-gray-900 mb-5 text-center">Experience</h2>
-        <div class="row g-4">
+        <h2 class="display-4 fw-bold mb-5 text-center heading-accent"><span>Experience</span></h2>
+        <div class="row g-4 stagger-children">
             {% for exp in experiences %}
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm hover:shadow-lg transition-all hover:translate-y-[-8px]" style="transition: all 0.3s ease;">
+                <div class="card h-100 shadow-sm hover:shadow-lg transition-all hover:translate-y-[-8px] experience-card" style="transition: all 0.3s ease; border: 1px solid #ffffff; background:#ffffff; color:#000;">
                     <div class="card-body p-4">
                         {% if exp.logo %}
                         <img src="{{ exp.logo.url }}" alt="{{ exp.company }}" class="mb-3" style="max-height: 60px; max-width: 100px; object-fit: contain;">
                         {% endif %}
-                        <h3 class="h5 fw-bold text-gray-900 mb-2">{{ exp.role }}</h3>
-                        <p class="text-gray-600 mb-2">{{ exp.company }}</p>
-                        <p class="text-sm text-gray-500 mb-3">
+                        <h3 class="h5 fw-bold mb-2" style="color: #000;">{{ exp.role }}</h3>
+                        <p class="mb-2" style="color: #000; opacity: 0.8;">{{ exp.company }}</p>
+                        <p class="text-sm mb-3" style="color: #000; opacity: 0.7;">
                             {{ exp.start_date|date:"M Y" }} - {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Present{% endif %}
                         </p>
-                        <div class="text-gray-700" style="white-space: pre-line; font-size: 0.95rem;">{{ exp.summary }}</div>
+                        <div style="white-space: pre-line; font-size: 0.95rem; color: #000;">{{ exp.summary }}</div>
                     </div>
                 </div>
             </div>
@@ -129,32 +232,32 @@
     </div>
 </section>
 
-<section id="goals-achievements" class="py-5 bg-gray-950 text-gray-100 fade-in-section">
+<section id="goals-achievements" class="py-5 text-white fade-in-section">
     <div class="container my-5">
-        <h2 class="display-4 fw-bold mb-5 text-center">Goals & Achievements</h2>
+        <h2 class="display-4 fw-bold mb-5 text-center text-white heading-accent">Goals <span>&</span> <span>Achievements</span></h2>
         <div class="row">
             <div class="col-lg-6 mb-5 mb-lg-0">
-                <h3 class="h3 mb-4 text-gray-300">My Goals</h3>
+                <h3 class="h3 mb-4" style="color: rgba(255,255,255,0.9);">My Goals</h3>
                 <ul class="list-unstyled">
                     {% for goal in goals %}
                     <li class="mb-3 d-flex align-items-start">
-                        <i class="fas fa-bullseye text-gray-400 me-3 mt-1"></i>
-                        <span class="text-gray-200">{{ goal.text }}</span>
+                        <i class="fas fa-bullseye me-3 mt-1" style="color: rgba(255,255,255,0.8);"></i>
+                        <span style="color: rgba(255,255,255,0.9);">{{ goal.text }}</span>
                     </li>
                     {% endfor %}
                 </ul>
             </div>
             <div class="col-lg-6">
-                <h3 class="h3 mb-4 text-gray-300">Achievements</h3>
-                <div class="row g-3">
+                <h3 class="h3 mb-4" style="color: rgba(255,255,255,0.9);">Achievements</h3>
+                <div class="row g-3 stagger-children">
                     {% for achievement in achievements %}
                     <div class="col-md-6">
-                        <div class="card bg-gray-900 border-0 h-100 hover:shadow-lg transition-all" style="border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="card border-0 h-100 hover:shadow-lg transition-all achieve-card" style="background-color: #000000; border: 1px solid rgba(255,255,255,0.12);">
                             <div class="card-body text-center p-4">
                                 <h4 class="display-6 fw-bold text-white mb-2">{{ achievement.metric }}</h4>
-                                <p class="text-gray-400 mb-2">{{ achievement.title }}</p>
+                                <p class="mb-2" style="color: rgba(255,255,255,0.85);">{{ achievement.title }}</p>
                                 {% if achievement.description %}
-                                <p class="text-sm text-gray-500 mb-0">{{ achievement.description }}</p>
+                                <p class="text-sm mb-0" style="color: rgba(255,255,255,0.7);">{{ achievement.description }}</p>
                                 {% endif %}
                             </div>
                         </div>
@@ -166,33 +269,85 @@
     </div>
 </section>
 
-<section id="contact" class="py-5 bg-white fade-in-section">
+<section id="contact" class="py-5 fade-in-section">
     <div class="container my-5">
-        <h2 class="display-4 fw-bold text-gray-900 mb-5 text-center">Get In Touch</h2>
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <form id="contact-form">
-                    {% csrf_token %}
-                    <div class="mb-4">
-                        <label for="name" class="form-label fw-semibold">Name</label>
-                        <input type="text" class="form-control form-control-lg" id="name" name="name" required>
+        <h2 class="display-4 fw-bold mb-5 text-center heading-accent">Get <span>In Touch</span></h2>
+        <div class="row justify-content-center g-4">
+            <div class="col-lg-5">
+                <div class="contact-info h-100 p-4 p-lg-5 rounded-4 contact-card">
+                    <h3 class="h4 fw-bold mb-3">Let's build something great</h3>
+                    <p class="mb-4" style="opacity:0.85">I’m available for freelance, contract, or full-time roles. Drop me a line and I’ll get back within 24 hours.</p>
+                    <ul class="list-unstyled mb-4">
+                        {% if profile.email %}
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3"></i>
+                            <a href="mailto:{{ profile.email }}" class="footer-link">{{ profile.email }}</a>
+                        </li>
+                        {% endif %}
+                        {% if profile.location %}
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt me-3"></i>
+                            <span>{{ profile.location }}</span>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    <div class="d-flex gap-2">
+                        {% if profile.github_url %}
+                        <a href="{{ profile.github_url }}" target="_blank" class="footer-social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                        {% endif %}
+                        {% if profile.linkedin_url %}
+                        <a href="{{ profile.linkedin_url }}" target="_blank" class="footer-social-btn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        {% endif %}
+                        {% if profile.facebook_url %}
+                        <a href="{{ profile.facebook_url }}" target="_blank" class="footer-social-btn" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        {% endif %}
+                        {% if profile.whatsapp_number %}
+                        <a href="https://wa.me/{{ profile.whatsapp_number }}" target="_blank" class="footer-social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        {% endif %}
                     </div>
-                    <div class="mb-4">
-                        <label for="email" class="form-label fw-semibold">Email</label>
-                        <input type="email" class="form-control form-control-lg" id="email" name="email" required>
-                    </div>
-                    <div class="mb-4">
-                        <label for="subject" class="form-label fw-semibold">Subject</label>
-                        <input type="text" class="form-control form-control-lg" id="subject" name="subject" required>
-                    </div>
-                    <div class="mb-4">
-                        <label for="message" class="form-label fw-semibold">Message</label>
-                        <textarea class="form-control form-control-lg" id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-dark btn-lg w-100 py-3 hover:shadow-lg transition-all">
-                        <i class="fas fa-paper-plane me-2"></i>Send Message
-                    </button>
-                </form>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-4 p-lg-5 rounded-4 contact-card">
+                    <form id="contact-form">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-semibold">Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" class="form-control form-control-lg" id="name" name="name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Email</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label fw-semibold">Subject</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-tag input-icon"></i>
+                                    <input type="text" class="form-control form-control-lg" id="subject" name="subject" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-semibold">Message</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-comment-dots input-icon"></i>
+                                    <textarea class="form-control form-control-lg" id="message" name="message" rows="5" required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn w-100 py-3 modern-btn-border" style="background-color: #fca61e; color: #000; border: none;">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

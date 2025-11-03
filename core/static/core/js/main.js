@@ -3,7 +3,19 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollAnimations();
     initContactForm();
     initNavbarLinks();
+    initParallaxBg();
+    animateHeroTitle();
 });
+
+function animateHeroTitle() {
+    const heroTitle = document.querySelector('.hero-title-animate');
+    if (!heroTitle) return;
+    const spans = heroTitle.querySelectorAll('span');
+    spans.forEach((el, i) => {
+        el.style.setProperty('--hero-delay', (i * 120) + 'ms');
+    });
+    heroTitle.classList.add('hero-animate-play');
+}
 
 function initNavbar() {
     const navbar = document.getElementById('navbar');
@@ -20,29 +32,36 @@ function initNavbar() {
 function initScrollAnimations() {
     // Ensure all sections get the fade-in behavior
     document.querySelectorAll('section').forEach(sec => {
-        if (!sec.classList.contains('fade-in-section')) {
+        if (!sec.classList.contains('fade-in-section'))
             sec.classList.add('fade-in-section');
-        }
+    });
+    // Stagger children helper
+    document.querySelectorAll('.stagger-children').forEach(parent => {
+        Array.from(parent.children).forEach((ch,i) => {
+            ch.style.setProperty('--stagger-delay', (i*90)+'ms');
+        });
     });
 
-    const fadeInSections = document.querySelectorAll('.fade-in-section');
-    
+    const fadeSections = document.querySelectorAll('.fade-in-section');
+    const staggerParents = document.querySelectorAll('.stagger-children');
     const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.17,
+        rootMargin: '0px 0px -70px 0px'
     };
-    
-    const observer = new IntersectionObserver(function(entries) {
+
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
+                if (entry.target.classList.contains('stagger-children')) {
+                    entry.target.classList.add('stagger-in');
+                }
             }
         });
     }, observerOptions);
-    
-    fadeInSections.forEach(section => {
-        observer.observe(section);
-    });
+
+    fadeSections.forEach(sec => observer.observe(sec));
+    staggerParents.forEach(parent => observer.observe(parent));
 }
 
 function initContactForm() {
@@ -146,4 +165,22 @@ function getCookie(name) {
         }
     }
     return cookieValue;
+}
+
+function initParallaxBg() {
+    const bg = document.querySelector('.site-bg');
+    if (!bg) return;
+    bg.classList.add('parallax');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const update = () => {
+        const y = window.scrollY || window.pageYOffset;
+        const translate = Math.min(y * 0.06, 120); // cap movement
+        bg.style.transform = `translateY(${translate}px) scale(1.06)`;
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
 }

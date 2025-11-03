@@ -24,11 +24,16 @@
         }
     </style>
 </head>
-    <body class="bg-white">
-    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top transition-all duration-300">
+    <body>
+    {% if profile and profile.profile_image %}
+    <div class="site-bg" style="background-image: url('{{ profile.profile_image.url }}');"></div>
+    {% else %}
+    <div class="site-bg"></div>
+    {% endif %}
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-light fixed-top transition-all duration-300">
         <div class="container">
-            <a class="navbar-brand fw-bold text-white" href="{% url 'home' %}" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">
-                {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">
+                <img src="{% static 'core/img/m4.jpg' %}" alt="Logo" class="navbar-logo" style="width: 140px; height: 50px;">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -36,19 +41,19 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'home' %}#hero">Home</a>
+                        <a class="nav-link" href="{% url 'home' %}#hero">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'home' %}#about">About</a>
+                        <a class="nav-link" href="{% url 'home' %}#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'home' %}#skills-education">Skills</a>
+                        <a class="nav-link" href="{% url 'home' %}#skills-education">Skills</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'projects' %}">Projects</a>
+                        <a class="nav-link" href="{% url 'projects' %}">Projects</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'home' %}#contact">Contact</a>
+                        <a class="nav-link" href="{% url 'home' %}#contact">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -57,30 +62,110 @@
 
     {% block content %}{% endblock %}
 
-    <footer class="bg-gray-950 text-gray-100 py-5">
+    <!-- Modern Footer -->
+    <footer class="modern-footer" style="background: #0d1117; color: white; padding: 60px 0 30px; border-top: 1px solid rgba(255,255,255,0.08);">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0">&copy; 2025 {% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
+            <div class="row g-4">
+                <!-- Brand Column -->
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h3 class="footer-brand mb-3" style="font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: white;">
+                        {% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}
+                    </h3>
+                    <p class="text-white mb-3" style="opacity: 0.85; line-height: 1.6;">
+                        {% if profile.bio %}{{ profile.bio|truncatewords:20 }}{% else %}Passionate about creating amazing digital experiences.{% endif %}
+                    </p>
                     {% if profile %}
+                    <div class="footer-social-icons d-flex gap-2 mb-3">
                         {% if profile.github_url %}
-                        <a href="{{ profile.github_url }}" target="_blank" class="text-gray-100 mx-2 hover:text-gray-300 transition-colors">
-                            <i class="fab fa-github fa-lg"></i>
+                        <a href="{{ profile.github_url }}" target="_blank" class="footer-social-btn" title="GitHub">
+                            <i class="fab fa-github"></i>
                         </a>
                         {% endif %}
                         {% if profile.linkedin_url %}
-                        <a href="{{ profile.linkedin_url }}" target="_blank" class="text-gray-100 mx-2 hover:text-gray-300 transition-colors">
-                            <i class="fab fa-linkedin fa-lg"></i>
+                        <a href="{{ profile.linkedin_url }}" target="_blank" class="footer-social-btn" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile.facebook_url %}
+                        <a href="{{ profile.facebook_url }}" target="_blank" class="footer-social-btn" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile.whatsapp_number %}
+                        <a href="https://wa.me/{{ profile.whatsapp_number }}" target="_blank" class="footer-social-btn" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
                         </a>
                         {% endif %}
                         {% if profile.email %}
-                        <a href="mailto:{{ profile.email }}" class="text-gray-100 mx-2 hover:text-gray-300 transition-colors">
-                            <i class="fas fa-envelope fa-lg"></i>
+                        <a href="mailto:{{ profile.email }}" class="footer-social-btn" title="Email">
+                            <i class="fas fa-envelope"></i>
                         </a>
                         {% endif %}
+                    </div>
                     {% endif %}
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="footer-heading mb-3 text-white">Quick Links</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="{% url 'home' %}#hero" class="footer-link">Home</a></li>
+                        <li><a href="{% url 'home' %}#about" class="footer-link">About</a></li>
+                        <li><a href="{% url 'projects' %}" class="footer-link">Projects</a></li>
+                        <li><a href="{% url 'home' %}#contact" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="footer-heading mb-3 text-white">Contact</h5>
+                    <ul class="footer-contact list-unstyled">
+                        {% if profile.email %}
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="fas fa-envelope me-2 mt-1" style="opacity: 0.9;"></i>
+                            <a href="mailto:{{ profile.email }}" class="footer-link">{{ profile.email }}</a>
+                        </li>
+                        {% endif %}
+                        {% if profile.location %}
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt me-2 mt-1" style="opacity: 0.9;"></i>
+                            <span style="opacity: 0.85;">{{ profile.location }}</span>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                
+                <!-- Newsletter / CTA -->
+                <div class="col-md-3">
+                    <h5 class="footer-heading mb-3 text-white">Stay Connected</h5>
+                    <p class="text-white mb-3" style="opacity: 0.85; font-size: 0.95rem;">
+                        Let's create something amazing together.
+                    </p>
+                    {% if profile.email %}
+                    <a href="mailto:{{ profile.email }}" class="footer-cta-btn" style="background:#fca61e; color:#000; border-color:#fca61e;">
+                        Get In Touch <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    {% else %}
+                    <a href="#contact" class="footer-cta-btn" style="background:#fca61e; color:#000; border-color:#fca61e;">
+                        Get In Touch <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="footer-bottom mt-5 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <p class="mb-0 text-white" style="font-size: 0.9rem; opacity: 0.8;">
+                            &copy; 2025 {% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}. All rights reserved.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0 text-white" style="font-size: 0.9rem; opacity: 0.8;">
+                            Made with <i class="fas fa-heart text-danger mx-1"></i> and passion
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
